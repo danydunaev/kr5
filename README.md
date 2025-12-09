@@ -68,7 +68,7 @@ kr5/
 
 1. **Клонируйте репозиторий или скачайте файлы:**
    ```bash
-   git clone <URL_репозитория>
+   git clone <https://github.com/danydunaev/kr5>
    cd kr5
    ```
 
