@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат-бот | Express.js</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🤖 Умный Чат-бот</h1>
+            <p class="subtitle">Чат-бот на основе Express.js с локальной логикой</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Панель статистики -->
+            <div class="stats-panel">
+                <h3>📊 Статистика</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Всего сообщений:</span>
+                        <span class="stat-value" id="totalMessages">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">От пользователей:</span>
+                        <span class="stat-value" id="userMessages">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">От бота:</span>
+                        <span class="stat-value" id="botMessages">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Уникальных пользователей:</span>
+                        <span class="stat-value" id="uniqueUsers">0</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="loadStats()">🔄 Обновить</button>
+            </div>
+
+            <!-- Область чата -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2>💬 Чат</h2>
+                    <div class="chat-actions">
+                        <button class="btn btn-small" onclick="loadHistory()">📜 История</button>
+                        <button class="btn btn-small btn-danger" onclick="clearHistory()">🗑️ Очистить</button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <p>👋 Привет! Я чат-бот. Напиши мне что-нибудь!</p>
+                        <p class="hint">Попробуй спросить: "Привет", "Расскажи шутку", "Который час", "Помощь"</p>
+                    </div>
+                </div>
+
+                <form class="chat-input-form" id="chatForm">
+                    <input 
+                        type="text" 
+                        id="messageInput" 
+                        class="chat-input" 
+                        placeholder="Введите сообщение..." 
+                        maxlength="500"
+                        required
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="btn btn-primary">
+                        📤 Отправить
+                    </button>
+                </form>
+
+                <div class="char-counter">
+                    <span id="charCount">0</span> / 500
+                </div>
+            </div>
+
+            <!-- API документация -->
+            <div class="api-docs">
+                <h3>📚 API Endpoints</h3>
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <code>/api/chat/message</code>
+                    <span class="description">Отправить сообщение боту</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/chat/history</code>
+                    <span class="description">Получить историю (params: limit, userId)</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/chat/history/:id</code>
+                    <span class="description">Получить сообщение по ID</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/chat/stats</code>
+                    <span class="description">Получить статистику</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method delete">DELETE</span>
+                    <code>/api/chat/history</code>
+                    <span class="description">Очистить историю</span>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Разработано на Express.js | Контрольная работа | 2025</p>
+        </footer>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
